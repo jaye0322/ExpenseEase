@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "668116486081",
+    "project_id": "expenseease-23afa",
+    "storage_bucket": "expenseease-23afa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:668116486081:android:682e41a596422b03e49140",
+        "android_client_info": {
+          "package_name": "com.example.expenseease"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjcKng-Rn2EoOnqot9mRpQDYMH-P1rjRs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:668116486081:android:17f8c5586c4fdcfee49140",
+        "android_client_info": {
+          "package_name": "com.example.expenseease_v2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjcKng-Rn2EoOnqot9mRpQDYMH-P1rjRs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
