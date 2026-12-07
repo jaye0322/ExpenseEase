@@ -84,7 +84,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 28,
+              vertical: 24,
+            ),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 440),
               child: Form(
@@ -92,22 +95,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // ExpenseEase Logo
                     Center(
-                      child: Container(
-                        height: 80,
-                        width: 80,
-                        decoration: BoxDecoration(
-                          color: AppColors.lightGreen,
-                          borderRadius: BorderRadius.circular(26),
-                        ),
-                        child: const Icon(
-                          Icons.account_balance_wallet_rounded,
-                          size: 40,
-                          color: AppColors.primaryGreen,
-                        ),
+                      child: Image.asset(
+                        'assets/images/expenseease_logo.png',
+                        width: 160,
+                        height: 160,
+                        fit: BoxFit.contain,
                       ),
                     ),
+
                     const SizedBox(height: 24),
+
                     const Center(
                       child: Text(
                         'Create Account',
@@ -118,7 +117,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ),
                       ),
                     ),
+
                     const SizedBox(height: 8),
+
                     const Center(
                       child: Text(
                         'Start managing your expenses today.',
@@ -129,6 +130,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ),
                       ),
                     ),
+
                     const SizedBox(height: 32),
 
                     // Full Name
@@ -139,7 +141,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         color: AppColors.primaryText,
                       ),
                     ),
+
                     const SizedBox(height: 10),
+
                     TextFormField(
                       controller: _nameController,
                       textInputAction: TextInputAction.next,
@@ -151,12 +155,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         if (value == null || value.trim().isEmpty) {
                           return 'Full name is required.';
                         }
+
                         if (value.trim().length < 2) {
                           return 'Enter at least 2 characters.';
                         }
+
                         return null;
                       },
                     ),
+
                     const SizedBox(height: 18),
 
                     // Email
@@ -167,7 +174,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         color: AppColors.primaryText,
                       ),
                     ),
+
                     const SizedBox(height: 10),
+
                     TextFormField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
@@ -180,12 +189,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         if (value == null || value.trim().isEmpty) {
                           return 'Email is required.';
                         }
+
                         if (!value.contains('@') || !value.contains('.')) {
                           return 'Enter a valid email address.';
                         }
+
                         return null;
                       },
                     ),
+
                     const SizedBox(height: 18),
 
                     // Password
@@ -196,7 +208,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         color: AppColors.primaryText,
                       ),
                     ),
+
                     const SizedBox(height: 10),
+
                     TextFormField(
                       controller: _passwordController,
                       obscureText: _obscurePassword,
@@ -221,12 +235,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         if (value == null || value.isEmpty) {
                           return 'Password is required.';
                         }
+
                         if (value.length < 6) {
                           return 'Use at least 6 characters.';
                         }
+
                         return null;
                       },
                     ),
+
                     const SizedBox(height: 18),
 
                     // Confirm Password
@@ -237,7 +254,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         color: AppColors.primaryText,
                       ),
                     ),
+
                     const SizedBox(height: 10),
+
                     TextFormField(
                       controller: _confirmPasswordController,
                       obscureText: _obscureConfirmPassword,
@@ -264,12 +283,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         if (value == null || value.isEmpty) {
                           return 'Please confirm your password.';
                         }
+
                         if (value != _passwordController.text) {
                           return 'Passwords do not match.';
                         }
+
                         return null;
                       },
                     ),
+
                     const SizedBox(height: 28),
 
                     // Register Button
@@ -290,6 +312,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             : const Text('Create Account'),
                       ),
                     ),
+
                     const SizedBox(height: 20),
 
                     // Login Link
@@ -298,8 +321,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       children: [
                         const Text(
                           'Already have an account? ',
-                          style: TextStyle(color: AppColors.secondaryText),
+                          style: TextStyle(
+                            color: AppColors.secondaryText,
+                          ),
                         ),
+
                         TextButton(
                           onPressed: () {
                             Navigator.pushReplacementNamed(
