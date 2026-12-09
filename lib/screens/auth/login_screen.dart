@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -88,7 +89,10 @@ class _LoginScreenState extends State<LoginScreen> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 28,
+              vertical: 24,
+            ),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 440),
               child: Form(
@@ -96,22 +100,18 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // ExpenseEase Logo
                     Center(
-                      child: Container(
-                        height: 88,
-                        width: 88,
-                        decoration: BoxDecoration(
-                          color: AppColors.lightGreen,
-                          borderRadius: BorderRadius.circular(28),
-                        ),
-                        child: const Icon(
-                          Icons.account_balance_wallet_rounded,
-                          size: 44,
-                          color: AppColors.primaryGreen,
-                        ),
+                      child: Image.asset(
+                        'assets/images/expenseease_logo.png',
+                        width: 160,
+                        height: 160,
+                        fit: BoxFit.contain,
                       ),
                     ),
+
                     const SizedBox(height: 32),
+
                     const Center(
                       child: Text(
                         'ExpenseEase',
@@ -122,7 +122,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
+
                     const SizedBox(height: 8),
+
                     const Center(
                       child: Text(
                         'Welcome back!',
@@ -133,7 +135,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
+
                     const SizedBox(height: 8),
+
                     const Center(
                       child: Text(
                         'Sign in to manage your expenses.',
@@ -143,6 +147,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
+
                     const SizedBox(height: 36),
 
                     // Email
@@ -153,7 +158,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         color: AppColors.primaryText,
                       ),
                     ),
+
                     const SizedBox(height: 10),
+
                     TextFormField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
@@ -166,12 +173,15 @@ class _LoginScreenState extends State<LoginScreen> {
                         if (value == null || value.trim().isEmpty) {
                           return 'Email is required.';
                         }
+
                         if (!value.contains('@') || !value.contains('.')) {
                           return 'Enter a valid email address.';
                         }
+
                         return null;
                       },
                     ),
+
                     const SizedBox(height: 20),
 
                     // Password
@@ -182,7 +192,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         color: AppColors.primaryText,
                       ),
                     ),
+
                     const SizedBox(height: 10),
+
                     TextFormField(
                       controller: _passwordController,
                       obscureText: _obscurePassword,
@@ -208,6 +220,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         if (value == null || value.isEmpty) {
                           return 'Password is required.';
                         }
+
                         return null;
                       },
                     ),
@@ -226,6 +239,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
+
                     const SizedBox(height: 8),
 
                     // Login Button
@@ -246,6 +260,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             : const Text('Sign In'),
                       ),
                     ),
+
                     const SizedBox(height: 24),
 
                     // Register Link
@@ -254,11 +269,17 @@ class _LoginScreenState extends State<LoginScreen> {
                       children: [
                         const Text(
                           "Don't have an account? ",
-                          style: TextStyle(color: AppColors.secondaryText),
+                          style: TextStyle(
+                            color: AppColors.secondaryText,
+                          ),
                         ),
+
                         TextButton(
                           onPressed: () {
-                            Navigator.pushNamed(context, AppRoutes.register);
+                            Navigator.pushNamed(
+                              context,
+                              AppRoutes.register,
+                            );
                           },
                           child: const Text(
                             'Create account',
